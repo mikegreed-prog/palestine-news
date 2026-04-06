@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Palestine news aggregated daily for Chinese readers | 为中文读者整理的巴勒斯坦每日新闻">
+  <title>巴勒斯坦新闻 | Palestine News</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Variables ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0d0d0d;
+      --bg2:         #141414;
+      --bg3:         #1a1a1a;
+      --border:      rgba(255,255,255,0.08);
+      --border-hover:rgba(200,160,80,0.5);
+      --gold:        #c8a050;
+      --gold-light:  #e8c878;
+      --text:        #e8e4dc;
+      --text-muted:  #888;
+      --text-dim:    #555;
+      --red:         #c04040;
+      --green:       #3a7a5a;
+      --radius:      4px;
+      --font-zh:     'Noto Serif SC', serif;
+      --font-en:     'Source Serif 4', serif;
+      --font-ui:     'Noto Sans SC', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-zh);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Language Toggle Logic ── */
+    body.lang-en .zh { display: none; }
+    body.lang-zh .en { display: none; }
+    body { /* default zh */ }
+
+    /* ── Header ── */
+    header {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      text-decoration: none;
+    }
+
+    .logo-primary {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .logo-primary .en {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+    }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Palestine flag bar */
+    .flag-bar {
+      height: 3px;
+      background: linear-gradient(to right,
+        #000 0% 25%,
+        #fff 25% 50%,
+        #009736 50% 75%,
+        #ee2a35 75% 100%);
+      width: 100%;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lang-toggle {
+      display: flex;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+    }
+
+    .lang-btn {
+      padding: 5px 14px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s;
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #000;
+      font-weight: 600;
+    }
+
+    /* ── Hero Banner ── */
+    .hero {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 120%, rgba(200,160,80,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .hero-title .en {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    .hero-tagline {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 540px;
+      margin: 0 auto 20px;
+    }
+
+    .hero-tagline.en { font-family: var(--font-en); font-style: italic; }
+
+    .updated-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 12px;
+    }
+
+    .updated-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ── Main Grid ── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .section-label {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--bg2);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeUp 0.4s forwards;
+      transition: background 0.2s;
+    }
+
+    .card:hover {
+      background: var(--bg3);
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .source-tag {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(200,160,80,0.1);
+      border: 1px solid rgba(200,160,80,0.2);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    .date {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .card-title a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .card-title a:hover {
+      color: var(--gold-light);
+    }
+
+    .card-summary {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-weight: 300;
+      flex: 1;
+    }
+
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin-top: auto;
+      transition: gap 0.2s, color 0.2s;
+    }
+
+    .read-more:hover {
+      color: var(--gold-light);
+      gap: 8px;
+    }
+
+    /* ── No stories ── */
+    .no-stories {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 80px 24px;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      line-height: 2;
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 32px 16px; }
+      main { padding: 24px 12px 60px; }
+    }
+  </style>
+</head>
+<body class="lang-zh">
+
+<div class="flag-bar"></div>
+
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <span class="logo-primary">
+        <span class="zh">巴勒斯坦新闻</span>
+        <span class="en">Palestine News</span>
+      </span>
+      <span class="logo-sub zh">国际媒体巴以报道聚合</span>
+      <span class="logo-sub en">Global Press · Palestine Coverage</span>
+    </a>
+    <div class="header-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-zh" onclick="setLang('zh')">中文</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-kicker zh">每日更新</p>
+  <p class="hero-kicker en">Updated Daily</p>
+  <h1 class="hero-title">
+    <span class="zh">巴勒斯坦新闻</span>
+    <span class="en">Palestine News</span>
+  </h1>
+  <p class="hero-tagline zh">每日巴以冲突最新报道</p>
+  <p class="hero-tagline en">Daily coverage of Palestine — aggregated from global sources</p>
+  <span class="updated-badge">
+    <span class="zh">最后更新：2026-04-06 00:18 UTC</span>
+    <span class="en">Last Updated: 2026-04-06 00:18 UTC</span>
+  </span>
+</section>
+
+<main>
+  <p class="section-label">
+    <span class="zh">最新报道 — 共 12 篇</span>
+    <span class="en">Latest Stories — 12 articles</span>
+  </p>
+  <div class="grid">
+    
+    <article class="card" style="animation-delay:0.00s">
+      <div class="card-meta">
+        <span class="source-tag">Al Jazeera</span>
+        <span class="date">2025-04-05 08:14 UTC</span>
+      </div>
+      <h2 class="card-title">
+        <a href="https://www.aljazeera.com" target="_blank" rel="noopener noreferrer">Gaza ceasefire talks resume in Cairo amid mounting civilian death toll</a>
+      </h2>
+      <p class="card-summary">Negotiations between Hamas and Israeli officials resumed in Cairo on Monday, with Egyptian and Qatari mediators pushing for a six-week pause in fighting. UN officials warn that over 1.5 million displaced Palestinians face acute food shortages as aid trucks remain blocked at border crossings.</p>
+      <a href="https://www.aljazeera.com" target="_blank" rel="noopener noreferrer" class="read-more">
+        <span class="zh">阅读全文</span>
+        <span class="en">Read More</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="card" style="animation-delay:0.05s">
+      <div class="card-meta">
+        <span class="source-tag">Middle East Eye</span>
+        <span class="date">2025-04-05 06:40 UTC</span>
+      </div>
+      <h2 class="card-title">
+        <a href="https://www.middleeasteye.net" target="_blank" rel="noopener noreferrer">West Bank settlers raze Palestinian olive groves in third attack this week</a>
+      </h2>
+      <p class="card-summary">Israeli settlers burned dozens of olive trees belonging to farmers near Nablus in coordinated attacks, local officials said. Palestinian agricultural ministry estimates more than 3,000 trees have been destroyed across the West Bank since January.</p>
+      <a href="https://www.middleeasteye.net" target="_blank" rel="noopener noreferrer" class="read-more">
+        <span class="zh">阅读全文</span>
+        <span class="en">Read More</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="card" style="animation-delay:0.10s">
+      <div class="card-meta">
+        <span class="source-tag">The Guardian</span>
+        <span class="date">2025-04-04 22:10 UTC</span>
+      </div>
+      <h2 class="card-title">
+        <a href="https://www.theguardian.com" target="_blank" rel="noopener noreferrer">UNRWA chief warns Gaza aid operation on brink of total collapse</a>
+      </h2>
+      <p class="card-summary">The head of the UN Palestinian refugee agency says funding shortfalls and access restrictions have pushed operations to the breaking point. The agency currently serves more than 2 million people inside Gaza who depend on it for food, medicine, and shelter.</p>
+      <a href="https://www.theguardian.com" target="_blank" rel="noopener noreferrer" class="read-more">
+        <span class="zh">阅读全文</span>
+        <span class="en">Read More</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="card" style="animation-delay:0.15s">
+      <div class="card-meta">
+        <span class="source-tag">Electronic Intifada</span>
+        <span class="date">2025-04-04 18:55 UTC</span>
+      </div>
+      <h2 class="card-title">
+        <a href="https://electronicintifada.net" target="_blank" rel="noopener noreferrer">Palestinian journalists document field hospital destruction in northern Gaza</a>
+      </h2>
+      <p class="card-summary">A field hospital in Jabalia was struck early Tuesday, Palestinian medics reported. The attack is the latest in a series of incidents that human rights groups say constitute violations of international humanitarian law protecting medical facilities.</p>
+      <a href="https://electronicintifada.net" target="_blank" rel="noopener noreferrer" class="read-more">
+        <span class="zh">阅读全文</span>
+        <span class="en">Read More</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="card" style="animation-delay:0.20s">
+      <div class="card-meta">
+        <span class="source-tag">UN News</span>
+        <span class="date">2025-04-04 16:30 UTC</span>
+      </div>
+      <h2 class="card-title">
+        <a href="https://news.un.org" target="_blank" rel="noopener noreferrer">Security Council session on Gaza ends without resolution as US vetoes draft</a>
+      </h2>
+      <p class="card-summary">The United States cast a veto blocking a Security Council resolution calling for an immediate ceasefire in Gaza, the fourteenth such veto since October 2023. Council members from the Global South condemned the move as enabling continued civilian casualties.</p>
+      <a href="https://news.un.org" target="_blank" rel="noopener noreferrer" class="read-more">
+        <span class="zh">阅读全文</span>
+        <span class="en">Read More</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="card" style="animation-delay:0.25s">
+      <div class="card-meta">
+        <span class="source-tag">Al Jazeera</span>
+        <span class="date">2025-04-04 14:00 UTC</span>
+      </div>
+      <h2 class="card-title">
+        <a href="https://www.aljazeera.com" target="_blank" rel="noopener noreferrer">Rafah crossing reopens briefly allowing 20 aid trucks through</a>
+      </h2>
+      <p class="card-summary">The Rafah border crossing between Gaza and Egypt opened for the first time in three weeks, allowing a small convoy of humanitarian aid trucks to enter. Aid workers say the quantity is a fraction of what is needed to address the humanitarian crisis.</p>
+      <a href="https://www.aljazeera.com" target="_blank" rel="noopener noreferrer" class="read-more">
+        <span class="zh">阅读全文</span>
+        <span class="en">Read More</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="card" style="animation-delay:0.30s">
+      <div class="card-meta">
+        <span class="source-tag">Middle East Eye</span>
+        <span class="date">2025-04-04 11:20 UTC</span>
+      </div>
+      <h2 class="card-title">
+        <a href="https://www.middleeasteye.net" target="_blank" rel="noopener noreferrer">Palestinian detainees describe abuse at Sde Teiman military prison</a>
+      </h2>
+      <p class="card-summary">Former detainees released from the Sde Teiman facility provided testimonies to human rights lawyers describing physical abuse and denial of legal representation. Israeli rights groups have filed an emergency petition with the Supreme Court.</p>
+      <a href="https://www.middleeasteye.net" target="_blank" rel="noopener noreferrer" class="read-more">
+        <span class="zh">阅读全文</span>
+        <span class="en">Read More</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="card" style="animation-delay:0.35s">
+      <div class="card-meta">
+        <span class="source-tag">Democracy Now</span>
+        <span class="date">2025-04-03 20:45 UTC</span>
+      </div>
+      <h2 class="card-title">
+        <a href="https://www.democracynow.org" target="_blank" rel="noopener noreferrer">Over 200 aid workers killed in Gaza since October 2023, UN reports</a>
+      </h2>
+      <p class="card-summary">The United Nations confirmed that at least 224 humanitarian workers have been killed in Gaza over the past 18 months, making it the deadliest conflict for aid workers in modern history. The figure includes staff from the UN, Red Cross, and dozens of NGOs.</p>
+      <a href="https://www.democracynow.org" target="_blank" rel="noopener noreferrer" class="read-more">
+        <span class="zh">阅读全文</span>
+        <span class="en">Read More</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="card" style="animation-delay:0.40s">
+      <div class="card-meta">
+        <span class="source-tag">The Guardian</span>
+        <span class="date">2025-04-03 17:00 UTC</span>
+      </div>
+      <h2 class="card-title">
+        <a href="https://www.theguardian.com" target="_blank" rel="noopener noreferrer">ICC arrest warrant for Israeli minister moves closer to enforcement</a>
+      </h2>
+      <p class="card-summary">European member states of the International Criminal Court are consulting on enforcement obligations after an ICC arrest warrant was issued for a senior Israeli cabinet minister. Legal experts say any visit by the minister to signatory states would trigger a binding obligation to arrest.</p>
+      <a href="https://www.theguardian.com" target="_blank" rel="noopener noreferrer" class="read-more">
+        <span class="zh">阅读全文</span>
+        <span class="en">Read More</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="card" style="animation-delay:0.45s">
+      <div class="card-meta">
+        <span class="source-tag">Al Jazeera</span>
+        <span class="date">2025-04-03 09:30 UTC</span>
+      </div>
+      <h2 class="card-title">
+        <a href="https://www.aljazeera.com" target="_blank" rel="noopener noreferrer">Gaza&#x27;s last functioning hospital struggles with fuel and medicine shortages</a>
+      </h2>
+      <p class="card-summary">Doctors at Nasser Hospital in Khan Younis say they are operating under extreme pressure with critical shortages of fuel for generators, blood supplies, and surgical equipment. Staff report performing operations by torchlight when power cuts occur.</p>
+      <a href="https://www.aljazeera.com" target="_blank" rel="noopener noreferrer" class="read-more">
+        <span class="zh">阅读全文</span>
+        <span class="en">Read More</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="card" style="animation-delay:0.50s">
+      <div class="card-meta">
+        <span class="source-tag">Electronic Intifada</span>
+        <span class="date">2025-04-02 22:00 UTC</span>
+      </div>
+      <h2 class="card-title">
+        <a href="https://electronicintifada.net" target="_blank" rel="noopener noreferrer">Student encampments at US universities mark one-year anniversary</a>
+      </h2>
+      <p class="card-summary">Protest encampments returned to dozens of US university campuses this week to mark one year since the wave of pro-Palestinian student activism that swept American higher education. Organizers called for academic institutions to divest from companies with ties to Israel.</p>
+      <a href="https://electronicintifada.net" target="_blank" rel="noopener noreferrer" class="read-more">
+        <span class="zh">阅读全文</span>
+        <span class="en">Read More</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="card" style="animation-delay:0.55s">
+      <div class="card-meta">
+        <span class="source-tag">UN News</span>
+        <span class="date">2025-04-02 14:15 UTC</span>
+      </div>
+      <h2 class="card-title">
+        <a href="https://news.un.org" target="_blank" rel="noopener noreferrer">WHO: Gaza health system has effectively ceased to function</a>
+      </h2>
+      <p class="card-summary">The World Health Organization said only 17 of Gaza&#x27;s 36 hospitals remain partially operational, with none functioning at full capacity. The agency warned of disease outbreaks as sanitation infrastructure remains destroyed across most of the territory.</p>
+      <a href="https://news.un.org" target="_blank" rel="noopener noreferrer" class="read-more">
+        <span class="zh">阅读全文</span>
+        <span class="en">Read More</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <p>
+    <span class="zh">本站内容来自国际新闻媒体，仅作聚合展示，不代表本站立场。</span>
+    <span class="en">Content aggregated from international news sources. All rights belong to respective publishers.</span>
+  </p>
+  <p style="margin-top:8px">
+    <span class="zh">来源：</span>
+    <span class="en">Sources: </span>
+    Al Jazeera · Middle East Eye · The Guardian · UN News · Electronic Intifada · Democracy Now
+  </p>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.body.className = 'lang-' + lang;
+    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    localStorage.setItem('lang', lang);
+  }
+  // Restore preference
+  const saved = localStorage.getItem('lang');
+  if (saved) setLang(saved);
+</script>
+
+</body>
+</html>
